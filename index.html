@@ -2,11 +2,350 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Production">
+<title>Suivi de Production</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050505;color:#e7e5e4;font-family:'DM Sans',sans-serif;min-height:100vh}
+h1,h2{font-family:'Syne',sans-serif}
+input,select,textarea,button{font-family:'DM Sans',sans-serif}
+#hdr{background:linear-gradient(180deg,#0f0500,#050505);border-bottom:1px solid #1c1208;padding:14px 14px 0;position:sticky;top:0;z-index:10}
+#hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.logo{width:40px;height:40px;background:linear-gradient(135deg,#ea580c,#f97316);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 0 18px rgba(249,115,22,.4);flex-shrink:0}
+#stats{display:flex;gap:7px;margin-bottom:11px;overflow-x:auto;scrollbar-width:none}
+#stats::-webkit-scrollbar{display:none}
+.st{background:#0a0a0a;border-radius:9px;padding:8px 12px;flex-shrink:0;min-width:62px;text-align:center;border:1px solid transparent}
+.sv{font-size:15px;font-weight:900;font-family:'Syne',sans-serif}
+.sl{font-size:10px;color:#57534e;font-weight:700;margin-top:2px}
+#ctrls{display:flex;gap:7px;padding-bottom:11px}
+#srch{background:#0a0a0a;border:1px solid #1c1208;border-radius:8px;padding:8px 11px;color:#e7e5e4;font-size:13px;outline:none;flex:1}
+.vtog{display:flex;background:#0a0a0a;border:1px solid #1c1208;border-radius:8px;overflow:hidden;flex-shrink:0}
+.vbtn{background:transparent;border:none;padding:8px 12px;cursor:pointer;color:#57534e;font-size:14px}
+.vbtn.on{background:#f97316;color:#fff}
+.btn-new{background:linear-gradient(135deg,#ea580c,#f97316);border:none;border-radius:9px;padding:9px 14px;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+#cnt{padding:13px}
+#kb{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#kb::-webkit-scrollbar{display:none}
+.kcol{width:225px;flex-shrink:0}
+.khd{border-radius:9px 9px 0 0;padding:9px 11px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;border:1px solid;border-bottom:none}
+.kct{background:#050505;color:#57534e;border-radius:9px;padding:1px 7px;font-size:11px;font-weight:700}
+.kem{border:1px dashed #1c1208;border-radius:9px;padding:16px 10px;text-align:center;color:#2a1a08;font-size:12px}
+#gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}
+.card{background:#0a0a0a;border-radius:11px;padding:14px;cursor:pointer;position:relative;overflow:hidden;border:1px solid #1c1208;transition:all .2s}
+.card:active{opacity:.85}
+.cacc{position:absolute;top:0;left:0;right:0;height:2px}
+.ctit{font-weight:800;font-size:14px;color:#fafaf9;line-height:1.3;flex:1;padding-right:7px;font-family:'Syne',sans-serif}
+.cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.cnote{font-size:12px;color:#57534e;margin:6px 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cft{display:flex;justify-content:space-between;font-size:11px;color:#57534e;border-top:1px solid #1c1208;padding-top:8px;margin-top:6px}
+.bdg{display:inline-block;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700;white-space:nowrap;border:1px solid transparent;margin:2px 2px 2px 0}
+.brow{display:flex;flex-wrap:wrap;margin:4px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.87);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.mdl{background:#0a0a0a;border:1px solid #2a1a08;border-radius:18px 18px 0 0;padding:18px 18px 28px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto}
+.mhdl{width:36px;height:4px;background:#2a1a08;border-radius:2px;margin:0 auto 15px}
+.mtit{font-size:20px;font-weight:900;color:#fafaf9;line-height:1.2;flex:1;padding-right:10px}
+.bedit{background:linear-gradient(135deg,#ea580c,#f97316);border:none;border-radius:7px;padding:8px 12px;color:#fff;font-weight:700;cursor:pointer;font-size:12px;white-space:nowrap}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0}
+.dcell{background:#0d0d0d;border:1px solid #1c1208;border-radius:7px;padding:9px 11px}
+.dlbl{font-size:10px;color:#57534e;font-weight:700;margin-bottom:2px}
+.dval{font-size:13px;color:#e7e5e4;font-weight:700}
+.dbloc{background:#0d0d0d;border:1px solid #1c1208;border-radius:9px;padding:10px 12px;margin-bottom:7px}
+.dblt{font-size:10px;color:#f97316;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+.dbltx{font-size:13px;color:#a8a29e;line-height:1.6}
+.bclose{width:100%;margin-top:11px;background:#111;border:1px solid #1c1208;border-radius:9px;padding:11px;color:#57534e;font-weight:700;cursor:pointer;font-size:13px}
+.fov{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:200;overflow-y:auto;padding:13px}
+.fbox{max-width:520px;margin:0 auto;background:#0a0a0a;border:1px solid #2a1a08;border-radius:15px;overflow:hidden}
+.fhdr{background:linear-gradient(135deg,#1c0a00,#0a0a0a);padding:15px 17px;border-bottom:1px solid #1c1208;display:flex;justify-content:space-between;align-items:center}
+.ftag{font-size:11px;color:#f97316;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.ftit{font-size:16px;font-weight:900;color:#fafaf9}
+.bxx{background:#1c1208;border:none;color:#a8a29e;border-radius:7px;width:32px;height:32px;cursor:pointer;font-size:17px}
+.fbdy{padding:16px;display:flex;flex-direction:column;gap:13px}
+.fsec{background:#0d0d0d;border:1px solid #1c1208;border-radius:11px;overflow:hidden}
+.fstit{padding:8px 12px;border-bottom:1px solid #1c1208;font-size:12px;font-weight:700;color:#f97316}
+.fsbdy{padding:12px;display:flex;flex-direction:column;gap:10px}
+.fi{display:flex;flex-direction:column;gap:4px}
+.fi label{font-size:11px;color:#57534e;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.fi input,.fi select,.fi textarea{background:#050505;border:1px solid #2a1a08;border-radius:7px;padding:9px 10px;color:#e7e5e4;font-size:13px;outline:none;width:100%}
+.fi textarea{resize:vertical;min-height:62px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msel{background:#050505;border:1px solid #2a1a08;border-radius:7px;padding:8px 10px;cursor:pointer;min-height:38px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;position:relative}
+.msph{color:#2a1a08;font-size:13px}
+.msarr{margin-left:auto;color:#2a1a08;font-size:11px;flex-shrink:0}
+.msdd{position:absolute;top:calc(100% + 3px);left:0;right:0;background:#111;border:1px solid #2a1a08;border-radius:7px;overflow:hidden;z-index:400;box-shadow:0 8px 20px rgba(0,0,0,.8)}
+.msopt{padding:9px 12px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:3px;background:#1c1208;border:1px solid rgba(249,115,22,.25);color:#f97316;border-radius:18px;padding:2px 8px;font-size:11px;font-weight:600}
+.chipx{cursor:pointer;opacity:.55;font-size:13px;line-height:1;margin-left:1px}
+.facts{display:flex;gap:8px;padding-top:3px}
+.bsave{flex:1;background:linear-gradient(135deg,#ea580c,#f97316);border:none;border-radius:9px;padding:12px;color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.bdel{background:#1c0a0a;border:1px solid #7f1d1d;border-radius:9px;padding:12px 14px;color:#ef4444;font-weight:700;cursor:pointer;font-size:14px}
+.empt{grid-column:1/-1;text-align:center;padding:45px 18px;color:#2a1a08}
+</style>
 </head>
-<body style="background:#050505;color:#f97316;font-family:sans-serif;padding:40px;text-align:center">
-<h1>✅ Ça marche !</h1>
-<p>GitHub Pages fonctionne.</p>
+<body>
+<div id="hdr">
+  <div id="hdr-top">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logo">🎬</div>
+      <div>
+        <h1 style="font-size:18px;font-weight:900;color:#fafaf9;letter-spacing:-.5px">Suivi de Production</h1>
+        <p style="font-size:11px;color:#57534e">TV · Streaming · Web</p>
+      </div>
+    </div>
+    <button class="btn-new" onclick="nouveauProjet()">+ Nouveau</button>
+  </div>
+  <div id="stats"></div>
+  <div id="ctrls">
+    <input id="srch" placeholder="🔍 Rechercher…" oninput="draw()">
+    <div class="vtog">
+      <button class="vbtn on" id="vk" onclick="setVue('kanban')">📋</button>
+      <button class="vbtn" id="vg" onclick="setVue('grille')">⊞</button>
+    </div>
+  </div>
+</div>
+<div id="cnt"></div>
+<div id="modals"></div>
+
+<script>
+var STATUTS=["💡 Idée","🔨 En développement","📤 Pitché","⏳ En attente","✅ Accepté","❌ Refusé"];
+var TYPES=["Émission TV","Format Streaming","Série Web","Contenu Social","Documentaire","Podcast","Magazine"];
+var PHASES=["Concept nu","Note d'intention","Bible","Pilote / Démo","Dossier complet"];
+var FINS=["Autofinancement","CNC","Fonds régionaux","Préachat média","Coproduction","Mécénat"];
+var MEDS=["TF1","France TV","M6","Canal+","Netflix","Arte","YouTube","Instagram","TikTok","Autre"];
+var PRIOS=["Haute","Moyenne","Basse"];
+var SC={"💡 Idée":{bg:"#1a1200",bd:"#92400e",dot:"#f59e0b"},"🔨 En développement":{bg:"#1a0f00",bd:"#c2410c",dot:"#f97316"},"📤 Pitché":{bg:"#1a0800",bd:"#ea580c",dot:"#fb923c"},"⏳ En attente":{bg:"#111827",bd:"#374151",dot:"#9ca3af"},"✅ Accepté":{bg:"#052e16",bd:"#166534",dot:"#22c55e"},"❌ Refusé":{bg:"#1c0a0a",bd:"#7f1d1d",dot:"#ef4444"}};
+var PC={"Haute":"#f97316","Moyenne":"#fbbf24","Basse":"#34d399"};
+var DEMO=[
+{id:1,titre:"HISTWA",type:"Documentaire",statut:"🔨 En développement",phase:"Note d'intention",priorite:"Haute",medias:["France TV","Arte"],periode:"",budget:"",responsable:"Moi",collaborateurs:"",partenaires:"",financements:[],note:"Documentaire — durée indéterminée",cible:"",references:"",datePitch:"",retourMedia:"",dossier:"",devis:"",format:"",episodes:""},
+{id:2,titre:"Podcast",type:"Podcast",statut:"💡 Idée",phase:"Concept nu",priorite:"Moyenne",medias:["YouTube","Instagram","TF1"],periode:"",budget:"",responsable:"Moi",collaborateurs:"",partenaires:"",financements:[],note:"Podcast diffusable en TV et réseaux sociaux",cible:"",references:"",datePitch:"",retourMedia:"",dossier:"",devis:"",format:"",episodes:""},
+{id:3,titre:"Megh Raconte",type:"Contenu Social",statut:"💡 Idée",phase:"Concept nu",priorite:"Moyenne",medias:["Instagram","TikTok","YouTube"],periode:"",budget:"",responsable:"Moi",collaborateurs:"",partenaires:"",financements:[],note:"Petites capsules — uniquement réseaux sociaux",cible:"",references:"",datePitch:"",retourMedia:"",dossier:"",devis:"",format:"",episodes:""},
+{id:4,titre:"Micro-trottoir",type:"Émission TV",statut:"💡 Idée",phase:"Concept nu",priorite:"Moyenne",medias:["TF1","France TV","Instagram","YouTube"],periode:"",budget:"",responsable:"Moi",collaborateurs:"",partenaires:"",financements:[],note:"Format micro-trottoir — TV et réseaux sociaux",cible:"",references:"",datePitch:"",retourMedia:"",dossier:"",devis:"",format:"",episodes:""}
+];
+
+var vue="kanban";
+var fd={};
+var msOpen={};
+
+function load(){try{var s=localStorage.getItem("sp3");return s?JSON.parse(s):DEMO;}catch(e){return DEMO;}}
+function save(){try{localStorage.setItem("sp3",JSON.stringify(projets));}catch(e){}}
+function gid(){return Date.now()+Math.floor(Math.random()*9999);}
+
+var projets=load();
+
+function setVue(v){
+  vue=v;
+  document.getElementById("vk").className="vbtn"+(v==="kanban"?" on":"");
+  document.getElementById("vg").className="vbtn"+(v==="grille"?" on":"");
+  draw();
+}
+
+function bdg(txt,bg,col){
+  bg=bg||"#1c1208";col=col||"#fb923c";
+  return '<span class="bdg" style="background:'+bg+';color:'+col+';border-color:'+col+'33">'+txt+'</span>';
+}
+
+function draw(){
+  var q=(document.getElementById("srch")||{}).value||"";
+  var ps=projets.filter(function(p){
+    if(!q)return true;
+    return p.titre.toLowerCase().indexOf(q.toLowerCase())>=0||(p.note||"").toLowerCase().indexOf(q.toLowerCase())>=0;
+  });
+  var bt=projets.reduce(function(s,p){return s+(Number(p.budget)||0);},0);
+
+  // Stats
+  var st=document.getElementById("stats");
+  var stData=[["Total",projets.length,"#f97316"],["En dev.",projets.filter(function(p){return p.statut==="🔨 En développement";}).length,"#fb923c"],["Pitchés",projets.filter(function(p){return p.statut==="📤 Pitché";}).length,"#fbbf24"],["Acceptés",projets.filter(function(p){return p.statut==="✅ Accepté";}).length,"#34d399"],["Budget",bt>0?(bt>=1000?Math.round(bt/1000)+"k €":bt+" €"):"—","#60a5fa"]];
+  st.innerHTML=stData.map(function(x){return '<div class="st" style="border-color:'+x[2]+'22"><div class="sv" style="color:'+x[2]+'">'+x[1]+'</div><div class="sl">'+x[0]+'</div></div>';}).join("");
+
+  // Contenu
+  var cnt=document.getElementById("cnt");
+  if(vue==="kanban"){
+    var html='<div id="kb">';
+    STATUTS.forEach(function(s){
+      var sc=SC[s];
+      var cols=ps.filter(function(p){return p.statut===s;});
+      html+='<div class="kcol"><div class="khd" style="background:'+sc.bg+';border-color:'+sc.bd+';color:'+sc.dot+'"><span style="font-size:12px;font-weight:800">'+s+'</span><span class="kct">'+cols.length+'</span></div>';
+      if(!cols.length)html+='<div class="kem">Aucun projet</div>';
+      cols.forEach(function(p){html+=cardHTML(p);});
+      html+='</div>';
+    });
+    html+='</div>';
+    cnt.innerHTML=html;
+  } else {
+    var html2='<div id="gr">';
+    if(!ps.length)html2+='<div class="empt"><div style="font-size:42px;margin-bottom:9px">🎬</div><div style="font-size:13px;font-weight:700">Aucun projet</div></div>';
+    ps.forEach(function(p){html2+=cardHTML(p);});
+    html2+='</div>';
+    cnt.innerHTML=html2;
+  }
+}
+
+function cardHTML(p){
+  var sc=SC[p.statut]||SC["💡 Idée"];
+  var pc=PC[p.priorite]||"#f97316";
+  var html='<div class="card" onclick="openModal('+p.id+')">';
+  html+='<div class="cacc" style="background:linear-gradient(90deg,'+sc.dot+',transparent)"></div>';
+  html+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">';
+  html+='<span class="ctit">'+p.titre+'</span>';
+  html+='<span class="cdot" style="background:'+pc+';box-shadow:0 0 5px '+pc+'"></span>';
+  html+='</div>';
+  html+='<div class="brow">'+bdg(p.type,"#1c1208","#fb923c")+bdg(p.phase,"#0d0800","#fbbf24")+'</div>';
+  if(p.note)html+='<p class="cnote">'+p.note+'</p>';
+  if(p.medias&&p.medias.length){html+='<div class="brow">';p.medias.forEach(function(m){html+=bdg(m,"#0a0f1a","#60a5fa");});html+='</div>';}
+  html+='<div class="cft"><span>👤 '+(p.responsable||"—")+'</span>';
+  html+=p.budget?'<span>💰 '+Number(p.budget).toLocaleString("fr-FR")+' €</span>':'<span></span>';
+  html+=p.periode?'<span>📅 '+p.periode+'</span>':'<span></span>';
+  html+='</div></div>';
+  return html;
+}
+
+function openModal(id){
+  var p=projets.find(function(x){return x.id===id;});
+  if(!p)return;
+  var sc=SC[p.statut]||SC["💡 Idée"];
+  var pc=PC[p.priorite]||"#f97316";
+  var html='<div class="ov" onclick="closeModal()">';
+  html+='<div class="mdl" onclick="event.stopPropagation()">';
+  html+='<div class="mhdl"></div>';
+  html+='<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:11px">';
+  html+='<h2 class="mtit">'+p.titre+'</h2>';
+  html+='<button class="bedit" onclick="editProjet('+p.id+')">✏️ Modifier</button>';
+  html+='</div>';
+  html+='<div class="brow">'+bdg(p.statut,sc.bg,sc.dot)+bdg(p.type)+bdg(p.phase,"#0d0800","#fbbf24")+bdg("● "+p.priorite,"#0a0a0a",pc)+'</div>';
+  var cells=[];
+  if(p.periode)cells.push(["📅 Période",p.periode]);
+  if(p.budget)cells.push(["💰 Budget",Number(p.budget).toLocaleString("fr-FR")+" €"]);
+  if(p.responsable)cells.push(["👤 Responsable",p.responsable]);
+  if(p.format)cells.push(["⏱ Format",p.format+(p.episodes?" · "+p.episodes+" ép.":"")]);
+  if(cells.length){html+='<div class="dgrid">';cells.forEach(function(c){html+='<div class="dcell"><div class="dlbl">'+c[0]+'</div><div class="dval">'+c[1]+'</div></div>';});html+='</div>';}
+  function db(t,c){html+='<div class="dbloc"><div class="dblt">'+t+'</div>'+c+'</div>';}
+  if(p.medias&&p.medias.length){var mr="<div class='brow'>";p.medias.forEach(function(m){mr+=bdg(m,"#0a0f1a","#60a5fa");});mr+="</div>";db("📡 Médias",mr);}
+  if(p.collaborateurs)db("👥 Collaborateurs","<p class='dbltx'>"+p.collaborateurs+"</p>");
+  if(p.partenaires)db("🤝 Partenaires","<p class='dbltx'>"+p.partenaires+"</p>");
+  if(p.financements&&p.financements.length){var fr="<div class='brow'>";p.financements.forEach(function(f){fr+=bdg(f,"#052e16","#34d399");});fr+="</div>";db("🏦 Financements",fr);}
+  if(p.cible)db("🎯 Cible","<p class='dbltx'>"+p.cible+"</p>");
+  if(p.references)db("✨ Références","<p class='dbltx'>"+p.references+"</p>");
+  if(p.note)db("📝 Note","<p class='dbltx'>"+p.note+"</p>");
+  if(p.retourMedia)db("💬 Retour","<p class='dbltx'>"+p.retourMedia+"</p>");
+  html+='<button class="bclose" onclick="closeModal()">Fermer</button>';
+  html+='</div></div>';
+  document.getElementById("modals").innerHTML=html;
+}
+
+function closeModal(){document.getElementById("modals").innerHTML="";}
+
+function nouveauProjet(){
+  fd={statut:"💡 Idée",type:"Émission TV",phase:"Concept nu",priorite:"Moyenne",medias:[],financements:[]};
+  msOpen={};
+  showForm();
+}
+
+function editProjet(id){
+  var p=projets.find(function(x){return x.id===id;});
+  if(!p)return;
+  fd=JSON.parse(JSON.stringify(p));
+  if(!fd.medias)fd.medias=[];
+  if(!fd.financements)fd.financements=[];
+  msOpen={};
+  closeModal();
+  showForm();
+}
+
+function showForm(){
+  var isE=!!fd.id;
+  var html='<div class="fov"><div class="fbox">';
+  html+='<div class="fhdr"><div><div class="ftag">'+(isE?"✏️ Modifier":"✨ Nouveau projet")+'</div><div class="ftit">'+(fd.titre||"Sans titre")+'</div></div>';
+  html+='<button class="bxx" onclick="closeForm()">×</button></div>';
+  html+='<div class="fbdy">';
+  html+=fsec("🎬 Général",
+    fi("Titre","titre","text"),
+    '<div class="g2">'+fi("Type","type","sel",TYPES)+fi("Statut","statut","sel",STATUTS)+'</div>',
+    '<div class="g2">'+fi("Phase","phase","sel",PHASES)+fi("Priorité","priorite","sel",PRIOS)+'</div>',
+    fi("Note d'intention","note","ta")
+  );
+  html+=fsec("✨ Contenu",
+    fi("Cible","cible","ta"),
+    fi("Références","references","text"),
+    '<div class="g2">'+fi("Format","format","text")+fi("Épisodes","episodes","text")+'</div>'
+  );
+  html+=fsec("📡 Diffusion",
+    fmsel("medias",MEDS),
+    '<div class="g2">'+fi("Période","periode","text")+fi("Date pitch","datePitch","date")+'</div>',
+    fi("Retour média","retourMedia","ta")
+  );
+  html+=fsec("👥 Équipe",fi("Responsable","responsable","text"),fi("Collaborateurs","collaborateurs","text"),fi("Partenaires","partenaires","text"));
+  html+=fsec("💰 Budget",fi("Budget (€)","budget","number"),fmsel("financements",FINS),fi("Dossier URL","dossier","text"),fi("Devis URL","devis","text"));
+  html+='<div class="facts"><button class="bsave" onclick="saveForm()">'+(isE?"Enregistrer":"Créer le projet")+'</button>';
+  if(isE)html+='<button class="bdel" onclick="deleteProjet()">🗑</button>';
+  html+='</div></div></div></div>';
+  document.getElementById("modals").innerHTML=html;
+}
+
+function fsec(title){
+  var fields=Array.prototype.slice.call(arguments,1);
+  return '<div class="fsec"><div class="fstit">'+title+'</div><div class="fsbdy">'+fields.join("")+'</div></div>';
+}
+
+function fi(lbl,key,type,opts){
+  var v=fd[key]||"";
+  var inp="";
+  if(type==="sel"){
+    inp='<select onchange="fdset(\''+key+'\',this.value)">';
+    opts.forEach(function(o){inp+='<option value="'+o+'"'+(v===o?" selected":"")+'>'+o+'</option>';});
+    inp+='</select>';
+  } else if(type==="ta"){
+    inp='<textarea oninput="fdset(\''+key+'\',this.value)">'+v+'</textarea>';
+  } else {
+    inp='<input type="'+type+'" value="'+v+'" oninput="fdset(\''+key+'\',this.value)">';
+  }
+  return '<div class="fi"><label>'+lbl+'</label>'+inp+'</div>';
+}
+
+function fmsel(key,opts){
+  var val=fd[key]||[];
+  var isO=msOpen[key];
+  var html='<div class="fi"><label>'+(key==="medias"?"Médias":"Financements")+'</label>';
+  html+='<div class="msel" onclick="toggleMs(\''+key+'\')">';
+  if(!val.length)html+='<span class="msph">Sélectionner…</span>';
+  val.forEach(function(v){html+='<span class="chip">'+v+'<span class="chipx" onclick="event.stopPropagation();removeMs(\''+key+'\',\''+v+'\')">×</span></span>';});
+  html+='<span class="msarr">▾</span>';
+  if(isO){
+    html+='<div class="msdd">';
+    opts.forEach(function(o){
+      var sel=val.indexOf(o)>=0;
+      html+='<div class="msopt" style="color:'+(sel?"#f97316":"#a8a29e")+';background:'+(sel?"#1c1208":"transparent")+'" onclick="event.stopPropagation();toggleMsOpt(\''+key+'\',\''+o+'\')">'+o+'<span>'+(sel?"✓":"")+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='</div></div>';
+  return html;
+}
+
+function fdset(k,v){fd[k]=v;showForm();}
+function toggleMs(k){msOpen[k]=!msOpen[k];showForm();}
+function removeMs(k,v){fd[k]=(fd[k]||[]).filter(function(x){return x!==v;});showForm();}
+function toggleMsOpt(k,o){var a=fd[k]||[];var i=a.indexOf(o);if(i>=0)a.splice(i,1);else a.push(o);fd[k]=a;showForm();}
+
+function saveForm(){
+  if(!fd.titre||!fd.titre.trim()){alert("Titre requis");return;}
+  if(fd.id){projets=projets.map(function(x){return x.id===fd.id?JSON.parse(JSON.stringify(fd)):x;});}
+  else{fd.id=gid();projets.push(JSON.parse(JSON.stringify(fd)));}
+  save();closeForm();draw();
+}
+
+function deleteProjet(){
+  if(confirm("Supprimer ce projet ?")){
+    projets=projets.filter(function(x){return x.id!==fd.id;});
+    save();closeForm();draw();
+  }
+}
+
+function closeForm(){document.getElementById("modals").innerHTML="";draw();}
+
+draw();
+</script>
 </body>
 </html>
